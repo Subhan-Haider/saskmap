@@ -34,5 +34,5 @@ cargo run --release -p saskmap-importer
 | Road Network Segments | 38,649 | OpenStreetMap | JSON / GeoJSON |
 | Parks & Recreation Grounds | 732 | OpenStreetMap | JSON / GeoJSON |
 | Saskatoon Transit Bus Stops | 771 | OpenStreetMap | JSON / GeoJSON |
-| Processing Time | 5.28 seconds | Native Rust Multithreaded | — |
+| Processing Time | 5.28 seconds | Native Rust Multithreaded | - |
 

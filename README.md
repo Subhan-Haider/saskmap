@@ -1,4 +1,4 @@
-# SaskMap — Complete Self-Hosted Mapping Platform
+# SaskMap - Complete Self-Hosted Mapping Platform
 
 [![Rust](https://img.shields.io/badge/Rust-1.80+-orange.svg)](https://www.rust-lang.org/)
 [![Axum](https://img.shields.io/badge/Axum-0.7-blue.svg)](https://github.com/tokio-rs/axum)

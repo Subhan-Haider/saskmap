@@ -1,5 +1,5 @@
 {
-  "name": "SaskMap — Independent Saskatoon Mapping",
+  "name": "SaskMap - Independent Saskatoon Mapping",
   "short_name": "SaskMap",
   "description": "Self-hosted interactive map, routing, and navigation for Saskatoon, SK",
   "start_url": "/",
@@ -16,4 +16,3 @@
     }
   ]
 }
-

@@ -1,6 +1,6 @@
 # @saskmap/sdk
 
-Official TypeScript/JavaScript SDK for **SaskMap** — the self-hosted mapping and geospatial platform for Saskatoon, Saskatchewan, Canada.
+Official TypeScript/JavaScript SDK for **SaskMap** - the self-hosted mapping and geospatial platform for Saskatoon, Saskatchewan, Canada.
 
 ## Features
 
