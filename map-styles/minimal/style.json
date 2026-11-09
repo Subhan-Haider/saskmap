@@ -1,0 +1,62 @@
+{
+  "version": 8,
+  "name": "SaskMap Minimal",
+  "metadata": {
+    "saskmap:style": "minimal",
+    "saskmap:coverage": "Saskatoon, SK"
+  },
+  "center": [-106.6700, 52.1332],
+  "zoom": 13,
+  "sources": {
+    "carto-positron": {
+      "type": "raster",
+      "tiles": [
+        "https://a.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png",
+        "https://b.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png"
+      ],
+      "tileSize": 256,
+      "attribution": "© OpenStreetMap contributors, © CARTO"
+    },
+    "buildings": {
+      "type": "geojson",
+      "data": "/api/v1/layers/buildings.geojson"
+    },
+    "places": {
+      "type": "geojson",
+      "data": "/api/v1/layers/places.geojson"
+    }
+  },
+  "layers": [
+    {
+      "id": "carto-positron-layer",
+      "type": "raster",
+      "source": "carto-positron",
+      "minzoom": 0,
+      "maxzoom": 19
+    },
+    {
+      "id": "buildings-3d",
+      "type": "fill-extrusion",
+      "source": "buildings",
+      "minzoom": 13,
+      "paint": {
+        "fill-extrusion-color": "#d4d4d8",
+        "fill-extrusion-height": ["get", "height"],
+        "fill-extrusion-base": ["get", "min_height"],
+        "fill-extrusion-opacity": 0.8
+      }
+    },
+    {
+      "id": "places-circles",
+      "type": "circle",
+      "source": "places",
+      "minzoom": 12,
+      "paint": {
+        "circle-radius": 4,
+        "circle-color": "#52525b",
+        "circle-stroke-width": 1.5,
+        "circle-stroke-color": "#ffffff"
+      }
+    }
+  ]
+}

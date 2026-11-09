@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SaskMap SDK Integration Demo</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+    header { background: #064e3b; color: white; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+    #map { flex: 1; }
+    .sidebar { position: absolute; top: 70px; left: 20px; width: 320px; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); padding: 16px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    input { width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 8px; }
+    button { background: #10b981; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #059669; }
+    .results { max-height: 200px; overflow-y: auto; margin-top: 10px; font-size: 13px; }
+    .result-item { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+    .result-item:hover { background: #ecfdf5; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>SaskMap SDK</strong> — Third-Party Embed Demo</div>
+    <div>Saskatoon, SK</div>
+  </header>
+  <div id="map"></div>
+  <div class="sidebar">
+    <h3>Third-Party Portal</h3>
+    <p style="font-size: 12px; color: #64748b;">Demonstrating embedding SaskMap independent of the main website.</p>
+    <input id="search-box" placeholder="Search Saskatoon places..." />
+    <button id="search-btn">Search</button>
+    <div id="results" class="results"></div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script type="module">
+    // Direct usage of SaskMap API & MapLibre
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: 'http://localhost:8080/api/v1/styles/light.json',
+      center: [-106.6700, 52.1332],
+      zoom: 13,
+      pitch: 45
+    });
+
+    const searchBox = document.getElementById('search-box');
+    const searchBtn = document.getElementById('search-btn');
+    const resultsDiv = document.getElementById('results');
+
+    async function doSearch() {
+      const q = searchBox.value.trim();
+      if (!q) return;
+      resultsDiv.innerHTML = 'Searching...';
+      try {
+        const res = await fetch(`http://localhost:8080/api/v1/search?q=${encodeURIComponent(q)}`);
+        const json = await res.json();
+        const hits = json.data || [];
+        if (hits.length === 0) {
+          resultsDiv.innerHTML = 'No results found in Saskatoon.';
+          return;
+        }
+        resultsDiv.innerHTML = '';
+        hits.slice(0, 5).forEach(hit => {
+          const item = document.createElement('div');
+          item.className = 'result-item';
+          item.innerHTML = `<strong>${hit.place.name}</strong><br><small>${hit.place.address || hit.place.category}</small>`;
+          item.onclick = () => {
+            map.flyTo({
+              center: [hit.place.coordinates.lon, hit.place.coordinates.lat],
+              zoom: 16,
+              pitch: 50
+            });
+          };
+          resultsDiv.appendChild(item);
+        });
+      } catch (err) {
+        resultsDiv.innerHTML = 'Error searching: ' + err.message;
+      }
+    }
+
+    searchBtn.onclick = doSearch;
+    searchBox.onkeydown = (e) => { if (e.key === 'Enter') doSearch(); };
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,103 @@
+{
+  "version": 8,
+  "name": "SaskMap Light",
+  "metadata": {
+    "saskmap:style": "light",
+    "saskmap:coverage": "Saskatoon, SK"
+  },
+  "center": [-106.6700, 52.1332],
+  "zoom": 13,
+  "sources": {
+    "osm-base": {
+      "type": "raster",
+      "tiles": [
+        "/tiles/{z}/{x}/{y}.png"
+      ],
+      "tileSize": 256,
+      "attribution": "© OpenStreetMap contributors"
+    },
+    "buildings": {
+      "type": "geojson",
+      "data": "/api/v1/layers/buildings.geojson"
+    },
+    "places": {
+      "type": "geojson",
+      "data": "/api/v1/layers/places.geojson"
+    },
+    "transit": {
+      "type": "geojson",
+      "data": "/api/v1/layers/transit.geojson"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#f8fafc"
+      }
+    },
+    {
+      "id": "osm-base-layer",
+      "type": "raster",
+      "source": "osm-base",
+      "minzoom": 0,
+      "maxzoom": 19
+    },
+    {
+      "id": "buildings-3d",
+      "type": "fill-extrusion",
+      "source": "buildings",
+      "minzoom": 13,
+      "paint": {
+        "fill-extrusion-color": [
+          "interpolate", ["linear"], ["get", "height"],
+          0, "#e2e8f0",
+          15, "#cbd5e1",
+          30, "#94a3b8",
+          60, "#64748b"
+        ],
+        "fill-extrusion-height": ["get", "height"],
+        "fill-extrusion-base": ["get", "min_height"],
+        "fill-extrusion-opacity": 0.88
+      }
+    },
+    {
+      "id": "places-circles",
+      "type": "circle",
+      "source": "places",
+      "minzoom": 11,
+      "paint": {
+        "circle-radius": [
+          "interpolate", ["linear"], ["zoom"],
+          11, 3.5,
+          14, 6.5,
+          17, 9
+        ],
+        "circle-color": [
+          "match", ["get", "category"],
+          "amenity", "#ef4444",
+          "shop", "#3b82f6",
+          "healthcare", "#10b981",
+          "leisure", "#22c55e",
+          "tourism", "#8b5cf6",
+          "#6b7280"
+        ],
+        "circle-stroke-width": 2,
+        "circle-stroke-color": "#ffffff"
+      }
+    },
+    {
+      "id": "transit-stops",
+      "type": "circle",
+      "source": "transit",
+      "minzoom": 13.5,
+      "paint": {
+        "circle-radius": 4,
+        "circle-color": "#0284c7",
+        "circle-stroke-width": 1.5,
+        "circle-stroke-color": "#ffffff"
+      }
+    }
+  ]
+}

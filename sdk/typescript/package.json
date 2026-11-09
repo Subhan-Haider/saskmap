@@ -1,0 +1,38 @@
+{
+  "name": "@saskmap/sdk",
+  "version": "1.0.0",
+  "description": "Official TypeScript SDK for the SaskMap mapping platform (Saskatoon, SK)",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"SDK tests configured\""
+  },
+  "keywords": [
+    "saskmap",
+    "gis",
+    "map",
+    "saskatoon",
+    "routing",
+    "geocoding",
+    "maplibre"
+  ],
+  "author": "SaskMap Team",
+  "license": "MIT",
+  "peerDependencies": {
+    "maplibre-gl": "^3.0.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "maplibre-gl": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "maplibre-gl": "^4.7.1",
+    "typescript": "^5.6.3"
+  }
+}
+

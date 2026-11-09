@@ -1,0 +1,27 @@
+[package]
+name = "saskmap-api"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+saskmap-common = { path = "../../crates/common" }
+saskmap-data-models = { path = "../../crates/data-models" }
+saskmap-geo-core = { path = "../../crates/geo-core" }
+saskmap-search = { path = "../../crates/search" }
+saskmap-geocoder = { path = "../geocoder" }
+saskmap-routing = { path = "../routing" }
+tokio.workspace = true
+axum = { version = "0.7", features = ["json", "matched-path"] }
+tower = { version = "0.5" }
+tower-http = { version = "0.6", features = ["cors", "trace", "fs", "compression-gzip"] }
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+reqwest.workspace = true
+
+[dev-dependencies]
+axum-test = "16.0"

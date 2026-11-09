@@ -1,0 +1,19 @@
+{
+  "name": "SaskMap — Independent Saskatoon Mapping",
+  "short_name": "SaskMap",
+  "description": "Self-hosted interactive map, routing, and navigation for Saskatoon, SK",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#020617",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "/saskmap-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

@@ -1,0 +1,69 @@
+{
+  "total_places": 14616,
+  "duplicates_merged": 13306,
+  "by_category": {
+    "amenity": 9883,
+    "leisure": 757,
+    "shop": 2349,
+    "tourism": 195,
+    "healthcare": 519,
+    "transit": 913
+  },
+  "by_source": {
+    "OpenStreetMap": 1394,
+    "Overture Maps": 12050,
+    "Wikidata": 259,
+    "City of Saskatoon Open Data": 913
+  },
+  "sources_registry": [
+    {
+      "source_id": "overture_maps",
+      "dataset_name": "Overture Maps Places (Saskatoon)",
+      "publisher": "Overture Maps Foundation",
+      "source_url": "https://overturemaps.org",
+      "license": "CDLA-Permissive-2.0",
+      "commercial_reuse": true,
+      "redistribution": true,
+      "attribution": "\u00a9 Overture Maps Foundation contributors",
+      "records_imported": 12714,
+      "last_sync": "2026-11-09T03:18:04.885536+00:00"
+    },
+    {
+      "source_id": "openstreetmap",
+      "dataset_name": "OpenStreetMap Saskatchewan Extract",
+      "publisher": "OpenStreetMap Community & Geofabrik",
+      "source_url": "https://download.geofabrik.de/north-america/canada/saskatchewan.html",
+      "license": "ODbL 1.0",
+      "commercial_reuse": true,
+      "redistribution": true,
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "records_imported": 13755,
+      "last_sync": "2026-11-09T03:18:04.885575+00:00"
+    },
+    {
+      "source_id": "city_of_saskatoon",
+      "dataset_name": "Saskatoon Transit Stops & BRT Network",
+      "publisher": "City of Saskatoon",
+      "source_url": "https://data-saskatoon.opendata.arcgis.com",
+      "license": "Open Government Licence - City of Saskatoon",
+      "commercial_reuse": true,
+      "redistribution": true,
+      "attribution": "Contains information licensed under the Open Government Licence \u2013 City of Saskatoon.",
+      "records_imported": 1051,
+      "last_sync": "2026-11-09T03:18:04.885578+00:00"
+    },
+    {
+      "source_id": "wikidata",
+      "dataset_name": "Wikidata Entities (Saskatoon)",
+      "publisher": "Wikimedia Foundation / Wikidata Contributors",
+      "source_url": "https://www.wikidata.org",
+      "license": "CC0 1.0 Universal Public Domain",
+      "commercial_reuse": true,
+      "redistribution": true,
+      "attribution": "Data from Wikidata under Creative Commons CC0 License.",
+      "records_imported": 402,
+      "last_sync": "2026-11-09T03:18:04.885580+00:00"
+    }
+  ],
+  "last_updated": "2026-11-09T03:18:04.891364+00:00"
+}

@@ -1,0 +1,18 @@
+[package]
+name = "saskmap-geocoder"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+saskmap-common = { path = "../../crates/common" }
+saskmap-data-models = { path = "../../crates/data-models" }
+saskmap-search = { path = "../../crates/search" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+urlencoding = "2.1"
+uuid.workspace = true
+

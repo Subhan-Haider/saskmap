@@ -1,0 +1,29 @@
+# Martin Vector Tile Server Configuration for SaskMap (Saskatoon)
+# https://maplibre.org/martin/
+keep_alive: 75
+listen_addresses: '0.0.0.0:3000'
+worker_processes: 4
+
+# PostgreSQL / PostGIS connection
+postgres:
+  connection_string: 'postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:5432/${POSTGRES_DB}'
+  ssl_mode: disable
+  auto_publish:
+    tables:
+      from_schemas:
+        - public
+      id_format: '{schema}.{table}'
+    functions:
+      from_schemas:
+        - public
+
+# PMTiles directory for Saskatoon offline and pre-rendered tiles
+pmtiles:
+  sources:
+    saskatoon: /map-data/processed/saskatoon.pmtiles
+
+# MBTiles sources
+mbtiles:
+  sources:
+    saskatoon_streets: /map-data/processed/saskatoon.mbtiles
+

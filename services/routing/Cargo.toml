@@ -1,0 +1,16 @@
+[package]
+name = "saskmap-routing"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+saskmap-common = { path = "../../crates/common" }
+saskmap-data-models = { path = "../../crates/data-models" }
+saskmap-geo-core = { path = "../../crates/geo-core" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+

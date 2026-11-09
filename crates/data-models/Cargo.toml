@@ -1,0 +1,12 @@
+[package]
+name = "saskmap-data-models"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+saskmap-common = { path = "../common" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+
